@@ -374,3 +374,113 @@ input[type=number] {
     font-family: Ubuntu;
     src: url(font/UbuntuSans-VariableFont_wdth\,wght.ttf);
 }
+
+/* =========================
+   Responsive adjustments
+   ========================= */
+
+/* Keep the page usable when its content is taller than the viewport. */
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+    padding: 24px 280px 24px 24px;
+}
+
+/* Keep the calculator centered in the available main area. */
+#main {
+    width: min(260px, 100%);
+    flex: 0 0 auto;
+}
+
+/* On wide screens, keep history beside the calculator. */
+#side {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    width: 230px;
+    max-height: calc(100vh - 48px);
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#side > #history {
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+}
+
+#side > #history > li {
+    margin: 8px 0;
+}
+
+/* Tablets and smaller screens: place history below the calculator. */
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 24px;
+        padding: 24px 16px;
+    }
+
+    #main {
+        width: min(320px, 100%);
+    }
+
+    #side {
+        position: static;
+        transform: none;
+        width: min(320px, 100%);
+        max-height: none;
+        min-height: 0;
+    }
+
+    #side > #history {
+        max-height: 260px;
+        overflow-y: auto;
+    }
+}
+
+/* Small phones. */
+@media (max-width: 360px) {
+    body {
+        padding: 16px 10px;
+        gap: 18px;
+    }
+
+    #main {
+        width: 100%;
+    }
+
+    #main > .title {
+        padding-top: 24px;
+        font-size: 11px;
+    }
+
+    #main > .wrapper {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    #main > .wrapper > #screen-1 > label {
+        width: calc(50% - 5px);
+        max-width: 100px;
+    }
+
+    #main > .wrapper > #screen-1 > #weight,
+    #main > .wrapper > #screen-1 > #age {
+        width: calc(50% - 5px);
+    }
+
+    #main > .wrapper > #screen-2 > div {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    #side > h2 {
+        font-size: 26px;
+    }
+}
